@@ -1,0 +1,331 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "User workspace profile, business name, initial cash balance, general evaluation note, and operator name.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "namaUsaha": {
+          "type": "string",
+          "description": "Business or ledger owner name."
+        },
+        "saldoAwal": {
+          "type": "integer",
+          "description": "Initial cash and bank balance in IDR."
+        },
+        "catatanUmum": {
+          "type": "string",
+          "description": "General financial evaluation note."
+        },
+        "operatorName": {
+          "type": "string",
+          "description": "Display name of the operator recording entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "namaUsaha", "saldoAwal", "catatanUmum", "operatorName", "createdAt", "updatedAt"]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "Single cashbook income or expense transaction entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "tanggal": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD."
+        },
+        "jenis": {
+          "type": "string",
+          "enum": ["Masuk", "Keluar"],
+          "description": "Cash direction: Masuk or Keluar."
+        },
+        "kategori": {
+          "type": "string",
+          "description": "Category name."
+        },
+        "keterangan": {
+          "type": "string",
+          "description": "Transaction note or description."
+        },
+        "metode": {
+          "type": "string",
+          "description": "Payment method."
+        },
+        "nominal": {
+          "type": "integer",
+          "description": "Positive amount in IDR."
+        },
+        "oleh": {
+          "type": "string",
+          "description": "Operator display name."
+        },
+        "clientTs": {
+          "type": "integer",
+          "description": "Epoch millis for stable same-day ordering."
+        },
+        "hpId": {
+          "type": "string",
+          "description": "Optional linked debt/receivable document ID."
+        },
+        "bayarId": {
+          "type": "string",
+          "description": "Optional linked debt payment document ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "tanggal", "jenis", "kategori", "keterangan", "metode", "nominal", "oleh", "clientTs", "createdAt", "updatedAt"]
+    },
+    "DebtReceivable": {
+      "title": "DebtReceivable",
+      "description": "Debt (Hutang) or Receivable (Piutang) record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "tipe": {
+          "type": "string",
+          "enum": ["Piutang", "Hutang"],
+          "description": "Piutang or Hutang."
+        },
+        "pihak": {
+          "type": "string",
+          "description": "Counterparty name."
+        },
+        "tanggal": {
+          "type": "string",
+          "description": "Transaction ISO date YYYY-MM-DD."
+        },
+        "tempo": {
+          "type": "string",
+          "description": "Optional due date ISO YYYY-MM-DD or empty."
+        },
+        "nominal": {
+          "type": "integer",
+          "description": "Total amount in IDR."
+        },
+        "keterangan": {
+          "type": "string",
+          "description": "Description."
+        },
+        "oleh": {
+          "type": "string",
+          "description": "Operator display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "tipe", "pihak", "tanggal", "nominal", "keterangan", "oleh", "createdAt", "updatedAt"]
+    },
+    "DebtPayment": {
+      "title": "DebtPayment",
+      "description": "Installment payment against a DebtReceivable record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "debtId": {
+          "type": "string",
+          "description": "Referenced DebtReceivable document ID."
+        },
+        "tanggal": {
+          "type": "string",
+          "description": "Payment ISO date YYYY-MM-DD."
+        },
+        "nominal": {
+          "type": "integer",
+          "description": "Payment amount in IDR."
+        },
+        "catatan": {
+          "type": "string",
+          "description": "Optional payment note."
+        },
+        "linkedTxId": {
+          "type": "string",
+          "description": "Optional linked cashbook transaction ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "debtId", "tanggal", "nominal", "catatan", "createdAt", "updatedAt"]
+    },
+    "CategoryItem": {
+      "title": "CategoryItem",
+      "description": "Custom or default transaction category mapped to a Profit & Loss group.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "nama": {
+          "type": "string",
+          "description": "Category display name."
+        },
+        "jenis": {
+          "type": "string",
+          "enum": ["Masuk", "Keluar"],
+          "description": "Cash direction."
+        },
+        "kelompok": {
+          "type": "string",
+          "enum": [
+            "Pendapatan Usaha",
+            "Pendapatan Lain",
+            "Bukan Pendapatan",
+            "HPP (Harga Pokok)",
+            "Biaya Operasional",
+            "Bukan Biaya"
+          ],
+          "description": "Profit & Loss classification."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "nama", "jenis", "kelompok", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "PeriodNote": {
+      "title": "PeriodNote",
+      "description": "Editable manual note attached to a daily, weekly, monthly, or annual report row.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Note text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "content", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log entry of user actions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "actor": {
+          "type": "string",
+          "description": "Operator display name."
+        },
+        "aksi": {
+          "type": "string",
+          "description": "Action summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "actor", "aksi", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "User workspace settings and initial cash balance."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinancialTransaction" },
+      "description": "Cashbook income and expense transactions."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtReceivable" },
+      "description": "Debt and receivable records."
+    },
+    "/users/{userId}/debt_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/DebtPayment" },
+      "description": "Installment payments referencing debts."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryItem" },
+      "description": "Transaction categories and Profit & Loss groupings."
+    },
+    "/users/{userId}/period_notes/{noteKey}": {
+      "schema": { "$ref": "#/entities/PeriodNote" },
+      "description": "Manual notes per daily, weekly, monthly, or annual period."
+    },
+    "/users/{userId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Chronological activity log entries."
+    }
+  }
+}

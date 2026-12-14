@@ -1,0 +1,6 @@
+{
+  "name": "Laporan Keuangan",
+  "description": "Aplikasi laporan keuangan lengkap: Buku Kas, Laba Rugi, Hutang & Piutang, Laporan Harian/Mingguan/Bulanan/Tahunan, Kategori, dan Ekspor Excel/CSV/PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
